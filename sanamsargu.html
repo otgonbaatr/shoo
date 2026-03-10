@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="random()">Санамсаргүй тоо</button>
+    
+<h2 id="result"></h2>
+<input type="text" id="check" placeholder="toogo bich minii huu" />
+<button onclick="shalgah()">Шалгах</button>
+    <button onclick="g0()" >0</button>
+    <button onclick="g1()">1</button>
+    <button onclick="g2()">2</button>
+    <button onclick="g3()">3</button>
+    <button onclick="g4()">4</button>
+    <button onclick="g5()">5</button>
+    <button onclick="g6()">6</button>
+    <button onclick="g7()">7</button>
+    <button onclick="g8()">8</button>
+    <button onclick="g9()">9</button>
+
+<script>
+    let num = 0;
+    function random() {
+        num = Math.floor(Math.random() * (2000 - 1000 + 1)) + 1000;
+        document.getElementById("result").innerHTML = num;
+        setTimeout(function () {
+            document.getElementById("result").innerHTML = "";
+        }, 50);
+    }
+     function shalgah() {
+     if (Number(document.getElementById("check").value)==num) {
+        alert("zuwdu minii huu");
+        document.getElementById("check").value = "";
+}else {
+     alert("buruu bnda  minii huu" + num);
+        document.getElementById("check").value = "";
+}
+}
+     function g0() { document.getElementById("check").value += "0"; }
+    function g1() { document.getElementById("check").value += "1"; }
+    function g2() { document.getElementById("check").value += "2"; }
+    function g3() { document.getElementById("check").value += "3"; }
+    function g4() { document.getElementById("check").value += "4"; }
+    function g5() { document.getElementById("check").value += "5"; }
+    function g6() { document.getElementById("check").value += "6"; }
+    function g7() { document.getElementById("check").value += "7"; }
+    function g8() { document.getElementById("check").value += "8"; }
+    function g9() { document.getElementById("check").value += "9"; }
+
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>Document</title>
+
+</head>
+<body>
+   <button id="btn">Дарах</button>
+<h1 id="shooToo">0</h1>
+<img id="shooZurag" src="shoo1.png" style="width:400px; height: 400px;" />
+
+<script>
+    let zurag = document.getElementById("shooZurag");
+    let btn = document.getElementById("btn");
+    let too = document.getElementById("shooToo");
+
+    let sum = Number(localStorage.getItem("nemeh")) || 0;
+    too.innerHTML = sum;
+    
+    let count = 0;
+
+    btn.addEventListener("click", function () {
+        if (count < 6) { 
+            let randomToo = Math.floor(Math.random() * 6) + 1;
+            sum += randomToo;
+            
+            zurag.src = "shoo" + randomToo + ".png";
+            too.innerHTML = sum;
+            
+            
+            localStorage.setItem("nemeh", sum);
+            
+            count++;
+
+            if (count === 5) {
+                btn.style.display = "none";
+                alert("Game over");
+            }
+        }
+    });
+</script>
+<a href="sanamsargu.html" >end darad dragin hogjoont togloomruu orooroi hu</a>
+</body>
+</html>
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="random()">Санамсаргүй тоо</button>
+<h2 id="result"></h2>
+<input type="text" id="check" placeholder="Тоогоо бичнэ үү" />
+<button onclick="shalgah()">Шалгах</button>
+
+<script>
+    let num = 0;
+
+    function random() {
+        num = Math.floor(Math.random() * (2000 - 1000 + 1)) + 1000;
+        document.getElementById("result").innerHTML = num;
+
+       
+        setTimeout(function () {
+            document.getElementById("result").innerHTML = "";
+        }, 50);
+    }
+
+    function shalgah() {
+        let inputVal = Number(document.getElementById("check").value);
+        
+        if (inputVal === num && num !== 0) {
+            alert("Зөв байна.");
+        } else {
+            alert("Буруу тоо байна. Зөв хариулт: " + num);
+        }
+        
+        
+        document.getElementById("check").value = "";
+    }
+</script>
+</body>
+</html> -->

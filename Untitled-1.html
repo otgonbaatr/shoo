@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тоо таах тоглоом</title>
+</head>
+<body>
+    <button onclick="random()">Санамсаргүй тоо</button>
+    
+    <h2 id="result" style="height: 30px;"></h2>
+    <input type="text" id="check" placeholder="toogo bich minii huu" />
+    <button onclick="shalgah()">Шалгах</button>
+
+    <hr>
+    <button onclick="g0()">0</button>
+    <button onclick="g1()">1</button>
+    <button onclick="g2()">2</button>
+    <button onclick="g3()">3</button>
+    <button onclick="g4()">4</button>
+    <button onclick="g5()">5</button>
+    <button onclick="g6()">6</button>
+    <button onclick="g7()">7</button>
+    <button onclick="g8()">8</button>
+    <button onclick="g9()">9</button>
+    <button onclick="ustgah()">Устгах</button>
+
+<script>
+    let num = 0;
+
+    function random() {
+        // 1000-аас 2000 хооронд тоо үүсгэх
+        num = Math.floor(Math.random() * (2000 - 1000 + 1)) + 1000;
+        document.getElementById("result").innerHTML = num;
+        
+        // 0.5 секунд харуулаад нууна (50ms дэндүү хурдан учир 500 болгов)
+        setTimeout(function () {
+            document.getElementById("result").innerHTML = "****";
+        }, 500);
+    }
+
+    function shalgah() {
+        let inputVal = document.getElementById("check").value;
+        if (Number(inputVal) == num && num != 0) {
+            alert("Зөв байна, миний хүү!");
+            document.getElementById("check").value = "";
+        } else {
+            alert("Буруу байна, миний хүү! Зөв тоо бол: " + num);
+            document.getElementById("check").value = "";
+        }
+    }
+
+    // Товчлуур бүрийн функцүүд
+    function g0() { document.getElementById("check").value += "0"; }
+    function g1() { document.getElementById("check").value += "1"; }
+    function g2() { document.getElementById("check").value += "2"; }
+    function g3() { document.getElementById("check").value += "3"; }
+    function g4() { document.getElementById("check").value += "4"; }
+    function g5() { document.getElementById("check").value += "5"; }
+    function g6() { document.getElementById("check").value += "6"; }
+    function g7() { document.getElementById("check").value += "7"; }
+    function g8() { document.getElementById("check").value += "8"; }
+    function g9() { document.getElementById("check").value += "9"; }
+    
+    // Оролтыг цэвэрлэх функц
+    function ustgah() {
+        document.getElementById("check").value = "";
+    }
+</script>
+</body>
+</html>
